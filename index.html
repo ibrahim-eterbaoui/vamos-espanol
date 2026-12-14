@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¡Vamos! — تعلّم الإسبانية من الصفر</title>
+<meta name="description" content="تعلّم الإسبانية من الصفر بالدارجة: دروس قصيرة، صوت، تمارين، وتكرار متباعد. كتخدم بلا أنترنت.">
+<meta name="theme-color" content="#FF6B35">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.png" sizes="any">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="¡Vamos!">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="wrap">
+  <section id="view-home" class="view active">
+    <header class="hero">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">¡V!</span>
+        <div>
+          <h1>¡Vamos!</h1>
+          <p>الإسبانية من الصفر · بالدارجة</p>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip streak" title="أيام متتالية"><span aria-hidden="true">🔥</span> <b id="streakN">0</b></span>
+        <span class="chip xp" title="نقاط"><span aria-hidden="true">⚡</span> <b id="xpN">0</b></span>
+      </div>
+    </header>
+
+    <div class="ringcard">
+      <div class="ringwrap">
+        <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+          <defs>
+            <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FF9F1C"/>
+              <stop offset="100%" stop-color="#FF4E1B"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="60" cy="60" r="50"/>
+          <circle id="ringFg" class="ring-fg" cx="60" cy="60" r="50"/>
+        </svg>
+        <div class="ringtext">
+          <b id="ringNum">0/8</b>
+          <span>اليوم</span>
+        </div>
+      </div>
+      <div class="ringcopy">
+        <h2 id="ringTitle">جلسة اليوم</h2>
+        <p id="ringHint">8 كلمات فـ 3 دقايق. سمع، ختار، كتب، وهدر.</p>
+        <button id="startBtn" class="btn-primary">ابدأ الجلسة <span aria-hidden="true">←</span></button>
+        <div class="ringsub">
+          <span id="masteryTxt">0/140 متقنة</span>
+          <span class="rsbtns"><button id="speedBtn" class="mini-btn" aria-label="سرعة الصوت">🐢 بطيء</button></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="statWords">0</b><span>كلمة متقنة</span></div>
+      <div class="stat"><b id="statAcc">—</b><span>الدقة</span></div>
+      <div class="stat"><b id="statSess">0</b><span>جلسة</span></div>
+    </div>
+
+    <div class="section-head">
+      <h2>الوحدات</h2>
+      <span class="hint" id="unitsHint">12 وحدة · 140 كلمة</span>
+    </div>
+    <div id="unitGrid" class="unit-grid"></div>
+
+    <p class="foot">صوت إسباني من الجهاز · كيخدم بلا أنترنت · بلا حساب وبلا تتبع</p>
+  </section>
+
+  <section id="view-session" class="view">
+    <header class="sessbar">
+      <button id="quitBtn" class="icon-btn" aria-label="خرج من الجلسة">✕</button>
+      <div class="segbar"><i id="segFill"></i></div>
+      <span id="sessCount" class="sesscount">1/8</span>
+    </header>
+    <div class="exercise" id="exCard">
+      <p class="exlabel" id="exLabel"></p>
+      <div class="prompt" id="exPrompt"></div>
+      <div class="options" id="exOptions"></div>
+      <div class="typearea" id="exType" hidden>
+        <input id="typeInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب بالإسبانية…" dir="ltr" lang="es">
+        <button id="typeCheck" class="btn-primary">تحقق</button>
+        <button id="hintBtn" class="mini-btn">شوف الحروف</button>
+      </div>
+      <div class="speakarea" id="exSpeak" hidden>
+        <button id="micBtn" class="mic-btn"><span aria-hidden="true">🎤</span> هدر</button>
+        <p class="micnote" id="micNote"></p>
+        <div class="selfreport" id="selfReport" hidden>
+          <button class="btn-ghost" data-self="1">قلتها ✓</button>
+          <button class="btn-ghost" data-self="0">ما قلتهاش</button>
+        </div>
+        <button id="micFallback" class="linkish" hidden>الميكرو ما كيخدمش؟ دوز بيدك</button>
+      </div>
+    </div>
+    <div class="feedback" id="feedback" hidden>
+      <div class="fb-inner">
+        <span class="fb-icon" id="fbIcon">✓</span>
+        <div>
+          <b id="fbTitle"></b>
+          <p id="fbSub"></p>
+        </div>
+      </div>
+      <button id="nextBtn" class="btn-primary">كمّل <span aria-hidden="true">←</span></button>
+    </div>
+  </section>
+
+  <section id="view-result" class="view">
+    <div class="result">
+      <div class="result-emoji" id="resEmoji">🎉</div>
+      <h2 id="resTitle">جلسة كاملة!</h2>
+      <p id="resSub">زدت كلمات جداد لرصيدك.</p>
+      <div class="resgrid">
+        <div class="stat"><b id="resAcc">0%</b><span>الدقة</span></div>
+        <div class="stat"><b id="resXp">+0</b><span>XP</span></div>
+        <div class="stat"><b id="resStreak">0</b><span>🔥 أيام</span></div>
+      </div>
+      <div id="resList" class="reslist"></div>
+      <button id="againBtn" class="btn-primary">جلسة أخرى <span aria-hidden="true">←</span></button>
+      <button id="homeBtn" class="btn-ghost">الرئيسية</button>
+    </div>
+  </section>
+
+  <section id="view-unit" class="view">
+    <header class="unitbar">
+      <button id="unitBack" class="icon-btn" aria-label="رجوع">→</button>
+      <div>
+        <h2 id="unitTitle"></h2>
+        <p id="unitEs"></p>
+      </div>
+      <span class="unit-emoji" id="unitEmoji" aria-hidden="true"></span>
+    </header>
+    <div class="tipcard" id="unitTip"></div>
+    <button id="unitStart" class="btn-primary">تمرّن على هاد الوحدة <span aria-hidden="true">←</span></button>
+    <div id="unitItems" class="itemlist"></div>
+  </section>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
