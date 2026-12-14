@@ -1,0 +1,20 @@
+{
+  "name": "¡Vamos! — تعلّم الإسبانية من الصفر",
+  "short_name": "¡Vamos!",
+  "description": "تعلّم الإسبانية من الصفر بالدارجة: دروس قصيرة، صوت، تمارين، وتكرار متباعد. كتخدم بلا أنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#FFF7EF",
+  "theme_color": "#FF6B35",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
